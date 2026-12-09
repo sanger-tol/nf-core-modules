@@ -9,6 +9,7 @@ nextflow_workflow {
     tag "subworkflows_sangertol"
     tag "subworkflows/cram_map_long_reads"
     tag "subworkflows/bam_samtools_merge_markdup"
+    tag "subworkflows/cram_mappingprep"
     tag "cramalign/gencramchunks"
     tag "cramalign/minimap2align"
     tag "subworkflows/../../modules/nf-core/minimap2/index"
@@ -16,7 +17,6 @@ nextflow_workflow {
     tag "subworkflows/../../modules/nf-core/samtools/index"
     tag "subworkflows/../../modules/nf-core/samtools/faidx"
     tag "subworkflows/../../modules/nf-core/samtools/splitheader"
-
 
     setup {
         nfcoreInitialise("${launchDir}/library/")
@@ -47,19 +47,14 @@ nextflow_workflow {
 
             workflow {
                 """
-                input[0] = Channel.of(
+                input[0] = channel.of(
                     [
                         [ id:'test' ], // meta map
-                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true)
+                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true),
+                        [file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.addrg.cram', checkIfExists: true)]
                     ]
                 )
-                input[1] = Channel.of(
-                    [
-                        [ id:'test' ],
-                        file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.addrg.cram', checkIfExists: true)
-                    ]
-                )
-                input[2] = 10
+                input[1] = 10
                 """
             }
         }
@@ -78,7 +73,7 @@ nextflow_workflow {
         }
 
         cleanup {
-            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/nf-core")
+            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/")
         }
     }
 
@@ -96,27 +91,19 @@ nextflow_workflow {
 
             workflow {
                 """
-                input[0] = Channel.of(
+                input[0] = channel.of(
                     [
                         [ id:'test' ], // meta map
-                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true)
+                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true),
+                        [file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.addrg.cram', checkIfExists: true)]
                     ],
                     [
                         [ id:'test1' ], // meta map
-                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true)
+                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true),
+                        [file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.cram', checkIfExists: true)]
                     ]
                 )
-                input[1] = Channel.of(
-                    [
-                        [ id:'test' ],
-                        file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.addrg.cram', checkIfExists: true)
-                    ],
-                    [
-                        [ id:'test1' ],
-                        file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.cram', checkIfExists: true)
-                    ]
-                )
-                input[2] = 5
+                input[1] = 5
                 """
             }
         }
@@ -140,64 +127,7 @@ nextflow_workflow {
         }
 
         cleanup {
-            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/nf-core")
-        }
-    }
-
-    test("meles meles - mismatch meta test") {
-
-        when {
-            params {
-                samtools_cat_args     = ""
-                samtools_fastq_args   = "-F 0x200 -nt"
-                minimap2_args         = "-ax map-ont"
-                samtools_view_args    = ""
-                samtools_sort_args    = "--write-index -l1"
-                samtools_merge_args   = "--write-index"
-            }
-
-            workflow {
-                """
-                input[0] = Channel.of(
-                    [
-                        [ id:'test' ], // meta map
-                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true)
-                    ],
-                    [
-                        [ id:'test1' ], // meta map
-                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true)
-                    ]
-                )
-                input[1] = Channel.of(
-                    [
-                        [ id:'test' ],
-                        file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.addrg.cram', checkIfExists: true)
-                    ],
-                    [
-                        [ id:'test2' ],
-                        file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.addrg.cram', checkIfExists: true)
-                    ]
-                )
-                input[2] = 5
-                """
-            }
-        }
-
-        then {
-            assertAll(
-                { assert workflow.success },
-                { assert workflow.out.bam.size() == 1 },
-                {
-                    assert snapshot(
-                        workflow.out.bam.collect { bam(it.get(1)).getStatistics() }.sort(),
-                        workflow.out.bam_index.collect { file(it.get(1)).getName() },
-                    ).match()
-                }
-            )
-        }
-
-        cleanup {
-            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/nf-core")
+            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/")
         }
     }
 
@@ -215,30 +145,23 @@ nextflow_workflow {
 
             workflow {
                 """
-                input[0] = Channel.of(
+                input[0] = channel.of(
                     [
                         [ id:'test' ], // meta map
-                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true)
+                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true),
+                        [file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/pacbio/m64094_200910_173211.ccs.bc1022_BAK8B_OA--bc1022_BAK8B_OA.subset.addrg.cram', checkIfExists: true)]
+
                     ],
                     [
                         [ id:'test1' ], // meta map
-                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true)
-                    ]
-                )
-                input[1] = Channel.of(
-                    [
-                        [ id:'test' ],
-                        file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/pacbio/m64094_200910_173211.ccs.bc1022_BAK8B_OA--bc1022_BAK8B_OA.subset.addrg.cram', checkIfExists: true)
-                    ],
-                    [
-                        [ id:'test1' ],
+                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true),
                         [
                             file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/pacbio/m64094_200910_173211.ccs.bc1022_BAK8B_OA--bc1022_BAK8B_OA.subset.5000.cram', checkIfExists: true),
                             file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/pacbio/m64094_200911_174739.ccs.bc1022_BAK8B_OA--bc1022_BAK8B_OA.subset.cram', checkIfExists: true)
                         ]
                     ]
                 )
-                input[2] = 5
+                input[1] = 5
                 """
             }
         }
@@ -262,9 +185,49 @@ nextflow_workflow {
         }
 
         cleanup {
-            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/nf-core")
+            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/")
         }
     }
 
+    test("meles meles - single test - stub") {
+
+        options "-stub"
+
+        when {
+            params {
+                samtools_cat_args     = ""
+                samtools_fastq_args   = "-F 0x200 -nt"
+                minimap2_args         = "-ax map-ont"
+                samtools_view_args    = ""
+                samtools_sort_args    = "--write-index -l1"
+                samtools_merge_args   = "--write-index"
+            }
+
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'test' ], // meta map
+                        file(params.modules_testdata_base_path + 'Meles_meles/assembly/release/mMelMel3.1_paternal_haplotype/GCA_922984935.2.subset.fasta.gz', checkIfExists: true),
+                        [file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/ont/PAE35587_pass_1f1f0707_115.subset.addrg.cram', checkIfExists: true)]
+                    ]
+                )
+                input[1] = 10
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.out.bam.size() == 1 },
+                { assert snapshot(sanitizeOutput(workflow.out)).match() }
+            )
+        }
+
+        cleanup {
+            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/")
+        }
+    }
 
 }

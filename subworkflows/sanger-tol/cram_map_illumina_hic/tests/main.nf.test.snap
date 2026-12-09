@@ -149,6 +149,36 @@
             "nextflow": "26.04.0"
         }
     },
+    "meles meles - bwamem2 - stub": {
+        "content": [
+            {
+                "bam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "bam_index": [
+                    
+                ],
+                "bam_markdup_stats": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.metrics:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T19:08:35.01523",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.6"
+        }
+    },
     "meles meles - multiple read groups - bwamem2": {
         "content": [
             [
@@ -182,19 +212,49 @@
             "nextflow": "26.04.0"
         }
     },
-    "meles meles - bwamem2 - multiple samples - meta mismatch": {
+    "meles meles - minimap2 - stub": {
+        "content": [
+            {
+                "bam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "bam_index": [
+                    
+                ],
+                "bam_markdup_stats": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.metrics:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-09T19:09:08.276919",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.6"
+        }
+    },
+    "meles meles - zymo - bwamem2 - multiple samples - double files - different aligners": {
         "content": [
             [
                 {
-                    "maxReadLength": 151,
-                    "minReadLength": 151,
-                    "meanReadLength": 151,
+                    "maxReadLength": 150,
+                    "minReadLength": 25,
+                    "meanReadLength": 144,
                     "maxQuality": 60,
                     "minQuality": 0,
-                    "meanQuality": 7,
-                    "readCount": 3802,
-                    "duplicateReadCount": 54,
-                    "sorted": true
+                    "meanQuality": 54,
+                    "readCount": 502003,
+                    "duplicateReadCount": 799,
+                    "sorted": false
                 },
                 {
                     "maxReadLength": 151,
@@ -204,7 +264,7 @@
                     "minQuality": 0,
                     "meanQuality": 7,
                     "readCount": 3802,
-                    "duplicateReadCount": 54,
+                    "duplicateReadCount": 53,
                     "sorted": true
                 }
             ],
@@ -213,28 +273,24 @@
                 "test.bam.csi"
             ],
             [
-                "test2: SM:test2",
-                "test: SM:SAMEA5962964"
-            ],
-            [
                 [
                     {
                         "id": "test2"
                     },
-                    "test2.metrics:md5,f9e5ae2fb3dad93efc12834bbea40323"
+                    "test2.metrics:md5,b3ce1c05cdf748d2c5de055e410b2996"
                 ],
                 [
                     {
                         "id": "test"
                     },
-                    "test.metrics:md5,7c139d1ca851b3cd0ae8a20fccf308ce"
+                    "test.metrics:md5,bc67924bb0eded2bf9b98b0bad311362"
                 ]
             ]
         ],
-        "timestamp": "2026-09-15T15:24:34.980477409",
+        "timestamp": "2026-12-09T20:03:41.858809",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.10.6"
         }
     }
 }
