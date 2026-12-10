@@ -26,10 +26,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-15T15:28:03.05178366",
+        "timestamp": "2026-12-10T09:23:25.918773",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.10.6"
         }
     },
     "meles meles - bwamem2": {
@@ -59,10 +59,61 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-15T15:20:59.361827492",
+        "timestamp": "2026-12-10T09:18:26.080391",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.10.6"
+        }
+    },
+    "meles meles - zymo - bwamem2 - multiple samples - double files": {
+        "content": [
+            [
+                {
+                    "maxReadLength": 151,
+                    "minReadLength": 151,
+                    "meanReadLength": 151,
+                    "maxQuality": 60,
+                    "minQuality": 0,
+                    "meanQuality": 7,
+                    "readCount": 3802,
+                    "duplicateReadCount": 53,
+                    "sorted": true
+                },
+                {
+                    "maxReadLength": 150,
+                    "minReadLength": 150,
+                    "meanReadLength": 150,
+                    "maxQuality": 60,
+                    "minQuality": 0,
+                    "meanQuality": 54,
+                    "readCount": 543925,
+                    "duplicateReadCount": 537,
+                    "sorted": false
+                }
+            ],
+            [
+                "test2.bam.csi",
+                "test.bam.csi"
+            ],
+            [
+                [
+                    {
+                        "id": "test2"
+                    },
+                    "test2.metrics:md5,c57e3617196137b1b1980b423fea62bf"
+                ],
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.metrics:md5,bc67924bb0eded2bf9b98b0bad311362"
+                ]
+            ]
+        ],
+        "timestamp": "2026-12-10T09:28:59.866937",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.6"
         }
     },
     "meles meles - minimap2": {
@@ -92,61 +143,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-15T15:26:37.26101262",
+        "timestamp": "2026-12-10T09:22:39.705708",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
-        }
-    },
-    "meles meles - zymo - bwamem2 - multiple samples - double files": {
-        "content": [
-            [
-                {
-                    "maxReadLength": 151,
-                    "minReadLength": 151,
-                    "meanReadLength": 151,
-                    "maxQuality": 60,
-                    "minQuality": 0,
-                    "meanQuality": 7,
-                    "readCount": 3802,
-                    "duplicateReadCount": 53,
-                    "sorted": true
-                },
-                {
-                    "maxReadLength": 150,
-                    "minReadLength": 150,
-                    "meanReadLength": 150,
-                    "maxQuality": 60,
-                    "minQuality": 0,
-                    "meanQuality": 54,
-                    "readCount": 543925,
-                    "duplicateReadCount": 533,
-                    "sorted": false
-                }
-            ],
-            [
-                "test2.bam.csi",
-                "test.bam.csi"
-            ],
-            [
-                [
-                    {
-                        "id": "test2"
-                    },
-                    "test2.metrics:md5,bfc65aecbf8b3f2bd2ef37f70569d296"
-                ],
-                [
-                    {
-                        "id": "test"
-                    },
-                    "test.metrics:md5,bc67924bb0eded2bf9b98b0bad311362"
-                ]
-            ]
-        ],
-        "timestamp": "2026-09-15T15:23:02.177308339",
-        "meta": {
-            "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.10.6"
         }
     },
     "meles meles - bwamem2 - stub": {
@@ -173,7 +173,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-09T19:08:35.01523",
+        "timestamp": "2026-12-10T09:25:40.743754",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -206,10 +206,10 @@
                 ]
             ]
         ],
-        "timestamp": "2026-09-15T15:30:04.908881319",
+        "timestamp": "2026-12-10T09:25:04.648978",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.10.6"
         }
     },
     "meles meles - minimap2 - stub": {
@@ -236,7 +236,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-09T19:09:08.276919",
+        "timestamp": "2026-12-10T09:26:16.063328",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -287,7 +287,7 @@
                 ]
             ]
         ],
-        "timestamp": "2026-12-09T20:03:41.858809",
+        "timestamp": "2026-12-10T09:22:04.415035",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

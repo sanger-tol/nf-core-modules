@@ -119,7 +119,7 @@ nextflow_workflow {
                         "bwamem2"
                     ],
                 )
-                input[1] = 5
+                input[1] = 20
                 """
             }
         }
@@ -177,7 +177,7 @@ nextflow_workflow {
                         "minimap2"
                     ],
                 )
-                input[1] = 5
+                input[1] = 20
                 """
             }
         }
@@ -188,7 +188,7 @@ nextflow_workflow {
                 { assert workflow.out.bam.size() == 2 },
                 {
                     assert snapshot(
-                        workflow.out.bam.collect { bam(it.get(1)).getStatistics() }.sort(),
+                        workflow.out.bam.collect {  bam(it.get(1)).getStatistics() }.sort(),
                         workflow.out.bam_index.collect { file(it.get(1)).getName() },
                         workflow.out.bam_markdup_stats,
                     ).match()
@@ -398,7 +398,7 @@ nextflow_workflow {
             params {
                 samtools_cat_args     = ""
                 samtools_fastq_args   = "-F0xB00 -nt"
-                bwamem2_mem_args      = "-5SPp"
+                minimap2_args         = "-ax sr"
                 samtools_fixmate_args = "-mpu"
                 samtools_view_args    = "-q 0 -F 0x904"
                 samtools_sort_args    = "--write-index -l1"
