@@ -11,7 +11,6 @@ tools:
       homepage: "https://i.need.this.to.lint.org"
       documentation: "https://i.need.this.to.lint.org"
       tool_dev_url: "https://i.need.this.to.lint.org"
-      doi: no DOI available
       identifier: ""
 input:
   - - meta:
