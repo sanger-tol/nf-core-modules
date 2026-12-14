@@ -15,6 +15,12 @@ process CRAMALIGN_GENCRAMCHUNKS {
     task.ext.when == null || task.ext.when
 
     exec:
+    if (workflow.stubRun) {
+        chunkn = [0]
+        slices = [[0, 0]]
+        return null
+    }
+
     def n_slices = file(crai).countLines(decompress: true)
     def size = cram_bin_size
     def n_bins = Math.ceil(n_slices / size).toInteger()
@@ -25,8 +31,4 @@ process CRAMALIGN_GENCRAMCHUNKS {
 
         return [lower, upper - 1]
     }
-
-    stub:
-    chunkn = [0]
-    slices = [[0, 0]]
 }
