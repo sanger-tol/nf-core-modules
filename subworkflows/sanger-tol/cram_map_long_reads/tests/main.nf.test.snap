@@ -40,29 +40,26 @@
             "nextflow": "26.04.3"
         }
     },
-    "meles meles - mismatch meta test": {
+    "meles meles - single test - stub": {
         "content": [
-            [
-                {
-                    "maxReadLength": 96980,
-                    "minReadLength": 0,
-                    "meanReadLength": 4840,
-                    "maxQuality": 60,
-                    "minQuality": 0,
-                    "meanQuality": 3,
-                    "readCount": 16265,
-                    "duplicateReadCount": 0,
-                    "sorted": false
-                }
-            ],
-            [
-                "test.bam.csi"
-            ]
+            {
+                "bam": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "bam_index": [
+                    
+                ]
+            }
         ],
-        "timestamp": "2026-03-06T10:55:33.006003",
+        "timestamp": "2026-12-09T19:37:57.700159",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.4"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.6"
         }
     },
     "meles meles - PacBio Hifi test - double files": {

@@ -451,10 +451,13 @@
                         "/test-data/Undibacterium_unclassified/genomic_data/baUndUnlc1/hic-arima2/41741_2%237.sub.cram",
                         "/test-data/Undibacterium_unclassified/genomic_data/baUndUnlc1/hic-arima2/41741_2%237.sub.cram.crai",
                         [
-                            
+                            0
                         ],
                         [
-                            
+                            [
+                                0,
+                                0
+                            ]
                         ]
                     ]
                 ],
@@ -473,10 +476,13 @@
                         "/test-data/Undibacterium_unclassified/genomic_data/baUndUnlc1/hic-arima2/41741_2%237.sub.cram",
                         "/test-data/Undibacterium_unclassified/genomic_data/baUndUnlc1/hic-arima2/41741_2%237.sub.cram.crai",
                         [
-                            
+                            0
                         ],
                         [
-                            
+                            [
+                                0,
+                                0
+                            ]
                         ]
                     ]
                 ],
@@ -489,10 +495,10 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-22T14:40:57.168308686",
+        "timestamp": "2026-12-09T20:08:16.84281",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.0"
+            "nextflow": "26.10.6"
         }
     }
 }

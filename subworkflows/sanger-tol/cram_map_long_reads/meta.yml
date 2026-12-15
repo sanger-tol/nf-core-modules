@@ -8,33 +8,20 @@ keywords:
   - align
   - bam
 components:
-  - cramalign/gencramchunks
   - cramalign/minimap2align
   - bam_samtools_merge_markdup
-  - samtools/index:
-      git_remote: https://github.com/nf-core/modules.git
-  - samtools/splitheader:
-      git_remote: https://github.com/nf-core/modules.git
+  - cram_mappingprep
   - minimap2/index:
       git_remote: https://github.com/nf-core/modules.git
-
 input:
-  - ch_assemblies:
+  - ch_assemblies_cram:
       type: file
       description: |
-        Input channel containing assemblies to align PacBio/ONT reads to
-        Structure: [ val(meta), path(fasta) ]
-      pattern: "*.fn?a(sta)?(.gz)?"
-  - ch_crams:
-      type: file
-      description: |
-        Input channel containing PacBio/ONT CRAM files for mapping.
-        Structure: [ val(meta), path(cram) ] or [ val(meta), [ path(cram1), path(cram2), ... ] ]
-      pattern: "*.cram"
+        Input channel - each entry should contain an assembly and a list of PacBio/ONT CRAM files.
+        Structure: [ val(meta), path(fasta), [path(cram)] ]
   - val_cram_chunk_size:
       type: integer
       description: Size of chunk to split CRAM files into
-
 output:
   - bam:
       type: file
@@ -42,6 +29,12 @@ output:
         Channel containing the BAM files describing long-read alignments to the input assemblies
         Structure: [ val(meta), path(bam) ]
       pattern: "*.bam"
+  - bam_index:
+      type: file
+      description: |
+        Channel containing the indexes for the output BAM
+        Structure: [ val(meta), path(bam) ]
+      pattern: "*.{bai,csi,crai}"
 authors:
   - "@prototaxites"
   - "@sainsachiko"
